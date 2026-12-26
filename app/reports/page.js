@@ -176,27 +176,27 @@ export default function ReportsPage() {
   if (!isAdmin) return null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-pink-800 to-orange-700 px-4 py-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-8">
+    <div className="min-h-screen bg-[radial-gradient(ellipse_at_top_right,_#292346,_#0d1424_65%)] px-3 py-5 text-slate-100 sm:px-6 sm:py-8">
+      <div className="mx-auto w-full max-w-7xl">
+        <div className="mb-6 border-b border-slate-800 pb-5">
           <button
             onClick={() => router.push("/products")}
             data-testid="back-to-products-button"
-            className="flex items-center gap-2 text-pink-200 hover:text-white mb-4 transition"
+            className="mb-4 inline-flex items-center gap-2 rounded-lg text-sm font-medium text-slate-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
           >
             <ArrowLeft className="w-4 h-4" /> Voltar aos Produtos
           </button>
 
-          <div className="flex items-center justify-between flex-wrap gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h1 className="text-4xl font-extrabold text-white flex items-center gap-3">
-                <BarChart2 className="w-10 h-10 text-violet-400" />
+              <h1 className="flex flex-wrap items-center gap-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                <BarChart2 className="h-7 w-7 shrink-0 text-violet-300" />
                 Relatório de Vendas
-                <span className="badge-novo bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full border-2 border-purple-900">
+                <span className="badge-novo sr-only">
                   Novo
                 </span>
               </h1>
-              <p className="text-pink-200 mt-1">
+              <p className="mt-2 text-sm text-slate-400">
                 Produtos mais vendidos com base nos itens dos pedidos
               </p>
             </div>
@@ -205,7 +205,7 @@ export default function ReportsPage() {
               value={top}
               onChange={(event) => handleTopChange(event.target.value)}
               data-testid="limit-select"
-              className="bg-slate-700 border border-slate-600 text-white px-4 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="min-h-10 rounded-lg border border-violet-400/40 bg-slate-900 px-4 py-2 text-sm font-medium text-white focus:outline-none focus:ring-2 focus:ring-violet-400"
             >
               <option value={10}>Top 10</option>
               <option value={20}>Top 20</option>
@@ -216,20 +216,20 @@ export default function ReportsPage() {
         </div>
 
         {!loading && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+          <div className="mb-6 grid grid-cols-1 gap-3 md:grid-cols-3">
             <div
-              className="bg-slate-800/90 rounded-2xl border border-slate-700 p-5 shadow-xl"
+              className="min-w-0 rounded-xl border border-slate-700/80 bg-slate-900/80 p-4"
               data-testid="kpi-revenue"
             >
-              <div className="flex items-center gap-3">
-                <div className="p-3 bg-amber-500/20 rounded-xl border border-amber-500/30">
+              <div className="flex min-w-0 flex-wrap items-center gap-3">
+                <div className="shrink-0 rounded-xl border border-amber-500/30 bg-amber-500/10 p-2.5">
                   <DollarSign className="w-6 h-6 text-amber-400" />
                 </div>
                 <div>
-                  <p className="text-slate-400 text-xs uppercase tracking-wider">
+                  <p className="text-xs font-medium text-slate-400">
                     Receita Total
                   </p>
-                  <p className="text-white font-extrabold text-2xl">
+                  <p className="break-all text-xl font-bold tabular-nums tracking-tight text-white sm:text-2xl">
                     {formatCurrency(totalRevenue)}
                   </p>
                 </div>
@@ -237,18 +237,18 @@ export default function ReportsPage() {
             </div>
 
             <div
-              className="bg-slate-800/90 rounded-2xl border border-slate-700 p-5 shadow-xl"
+              className="min-w-0 rounded-xl border border-slate-700/80 bg-slate-900/80 p-4"
               data-testid="kpi-quantity"
             >
-              <div className="flex items-center gap-3">
-                <div className="p-3 bg-purple-500/20 rounded-xl border border-purple-500/30">
+              <div className="flex min-w-0 flex-wrap items-center gap-3">
+                <div className="shrink-0 rounded-xl border border-violet-500/30 bg-violet-500/10 p-2.5">
                   <ShoppingCart className="w-6 h-6 text-purple-400" />
                 </div>
                 <div>
-                  <p className="text-slate-400 text-xs uppercase tracking-wider">
+                  <p className="text-xs font-medium text-slate-400">
                     Unidades Vendidas
                   </p>
-                  <p className="text-white font-extrabold text-2xl">
+                  <p className="break-all text-xl font-bold tabular-nums tracking-tight text-white sm:text-2xl">
                     {totalQty.toLocaleString("pt-BR")}
                   </p>
                 </div>
@@ -256,18 +256,18 @@ export default function ReportsPage() {
             </div>
 
             <div
-              className="bg-slate-800/90 rounded-2xl border border-slate-700 p-5 shadow-xl"
+              className="min-w-0 rounded-xl border border-slate-700/80 bg-slate-900/80 p-4"
               data-testid="kpi-discount"
             >
-              <div className="flex items-center gap-3">
-                <div className="p-3 bg-green-500/20 rounded-xl border border-green-500/30">
+              <div className="flex min-w-0 flex-wrap items-center gap-3">
+                <div className="shrink-0 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-2.5">
                   <Tag className="w-6 h-6 text-green-400" />
                 </div>
                 <div>
-                  <p className="text-slate-400 text-xs uppercase tracking-wider">
+                  <p className="text-xs font-medium text-slate-400">
                     Descontos Dados
                   </p>
-                  <p className="text-white font-extrabold text-2xl">
+                  <p className="break-all text-xl font-bold tabular-nums tracking-tight text-white sm:text-2xl">
                     {formatCurrency(totalDiscount)}
                   </p>
                 </div>
@@ -277,14 +277,14 @@ export default function ReportsPage() {
         )}
 
         {loading && (
-          <div className="text-center py-20">
-            <Loader className="w-12 h-12 text-purple-400 animate-spin mx-auto" />
-            <p className="text-pink-200 mt-4">Gerando relatório...</p>
+          <div className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-12 text-center">
+            <Loader className="mx-auto h-9 w-9 animate-spin text-violet-400" />
+            <p className="mt-4 text-sm text-slate-400">Gerando relatório...</p>
           </div>
         )}
 
         {!loading && products.length === 0 && (
-          <div className="text-center py-20 bg-slate-800/60 rounded-2xl border border-slate-700">
+          <div className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-12 text-center">
             <Package className="w-16 h-16 text-slate-500 mx-auto mb-4" />
             <p className="text-slate-300 text-xl font-semibold">
               {message || "Nenhuma venda encontrada"}
@@ -297,44 +297,44 @@ export default function ReportsPage() {
 
         {!loading && products.length > 0 && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between text-sm text-pink-100">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-300">
               <p>
                 Mostrando {(pagination.page - 1) * pagination.limit + 1}-
                 {Math.min(pagination.page * pagination.limit, pagination.total)}{" "}
                 de {pagination.total} produtos
               </p>
-              <p className="text-pink-200">
+              <p className="text-slate-400">
                 Página {pagination.page} de {pagination.totalPages || 1}
               </p>
             </div>
 
             <div
-              className="relative bg-slate-800/90 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-700 overflow-hidden"
+              className="relative min-w-0 overflow-hidden rounded-xl border border-slate-800 bg-slate-900"
               data-testid="top-products-list"
             >
-              <div className="overflow-x-auto">
-                <table className="w-full text-left">
-                  <thead className="bg-slate-700/50 border-b border-slate-600">
+              <div className="overflow-x-auto overscroll-x-contain">
+                <table className="w-full min-w-[940px] text-left">
+                  <thead className="border-b border-slate-700 bg-slate-800">
                     <tr>
-                      <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                      <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                         Posição
                       </th>
-                      <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                      <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                         Produto
                       </th>
-                      <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                      <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                         SKU
                       </th>
-                      <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                      <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                         Unidades
                       </th>
-                      <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                      <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                         Receita
                       </th>
-                      <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                      <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                         Pedidos
                       </th>
-                      <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                      <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                         Participação
                       </th>
                     </tr>
@@ -344,7 +344,7 @@ export default function ReportsPage() {
                       <tr
                         key={product.product_id}
                         data-testid={`product-rank-${product.rank}`}
-                        className="border-b border-slate-700 hover:bg-slate-700/30 transition"
+                        className="border-b border-slate-800 transition-colors hover:bg-slate-800/60 last:border-b-0"
                       >
                         <td className="px-4 py-3">
                           <div
@@ -355,7 +355,7 @@ export default function ReportsPage() {
                           </div>
                         </td>
                         <td className="px-4 py-3">
-                          <div className="flex items-center gap-3">
+                          <div className="flex min-w-0 flex-wrap items-center gap-3">
                             <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-600 bg-slate-700/60 text-slate-300">
                               <Package className="w-5 h-5" />
                             </div>
@@ -378,13 +378,13 @@ export default function ReportsPage() {
                           {product.sku}
                         </td>
                         <td
-                          className="px-4 py-3 text-white font-semibold"
+                          className="whitespace-nowrap px-4 py-3 font-semibold tabular-nums text-white"
                           data-testid={`product-qty-${product.rank}`}
                         >
                           {product.total_quantity_sold}
                         </td>
                         <td
-                          className="px-4 py-3 text-white font-semibold"
+                          className="whitespace-nowrap px-4 py-3 font-semibold tabular-nums text-white"
                           data-testid={`product-revenue-${product.rank}`}
                         >
                           {formatCurrency(product.total_revenue)}
@@ -404,7 +404,7 @@ export default function ReportsPage() {
                             </div>
                             <div className="h-2 rounded-full bg-slate-700 overflow-hidden">
                               <div
-                                className="h-full rounded-full bg-gradient-to-r from-purple-500 to-pink-500"
+                                className="h-full rounded-full bg-violet-500"
                                 style={{
                                   width: `${Math.min(100, product.participation_percentage || 0)}%`,
                                 }}
@@ -418,7 +418,7 @@ export default function ReportsPage() {
                 </table>
               </div>
 
-              <div className="bg-slate-900/50 px-6 py-4 border-t border-slate-700 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 bg-slate-900 px-4 py-3">
                 <p className="text-slate-400 text-sm">
                   Mostrando {(pagination.page - 1) * pagination.limit + 1}-
                   {Math.min(
@@ -427,18 +427,18 @@ export default function ReportsPage() {
                   )}{" "}
                   de {pagination.total} produtos
                 </p>
-                <div className="flex items-center gap-3">
+                <div className="flex min-w-0 flex-wrap items-center gap-3">
                   <button
                     onClick={() => handlePageChange(pagination.page - 1)}
                     disabled={pagination.page === 1}
                     data-testid="prev-page-button"
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-slate-700 text-white rounded-lg disabled:opacity-50 hover:bg-slate-600 transition"
+                    className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     Anterior
                   </button>
                   <span
-                    className="text-slate-300 font-medium"
+                    className="text-sm font-medium tabular-nums text-slate-300"
                     data-testid="current-page"
                   >
                     Página {pagination.page} de {pagination.totalPages || 1}
@@ -447,7 +447,7 @@ export default function ReportsPage() {
                     onClick={() => handlePageChange(pagination.page + 1)}
                     disabled={pagination.page >= (pagination.totalPages || 1)}
                     data-testid="next-page-button"
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-slate-700 text-white rounded-lg disabled:opacity-50 hover:bg-slate-600 transition"
+                    className="inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
                   >
                     Próxima
                     <ChevronRight className="w-4 h-4" />

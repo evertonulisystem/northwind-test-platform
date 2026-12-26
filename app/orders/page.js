@@ -362,25 +362,25 @@ function OrdersPageContent() {
   );
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-pink-800 to-orange-700 px-4 py-6">
-      <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen bg-[radial-gradient(ellipse_at_top_right,_#123344,_#0a1522_65%)] px-3 py-5 text-slate-100 sm:px-6 sm:py-8">
+      <div className="mx-auto w-full max-w-[1440px]">
         {/* Header */}
-        <div className="mb-8">
+        <div className="mb-6 border-b border-slate-800 pb-5">
           <button
             onClick={() => router.push("/products")}
             data-testid="back-to-products-button"
-            className="flex items-center gap-2 text-pink-200 hover:text-white mb-4 transition"
+            className="mb-4 inline-flex items-center gap-2 rounded-lg text-sm font-medium text-slate-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
           >
             <ArrowLeft className="w-4 h-4" /> Voltar aos Produtos
           </button>
 
-          <div className="flex items-center justify-between">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h1 className="text-4xl font-extrabold text-white flex items-center gap-3">
-                <ShoppingBag className="w-10 h-10 text-amber-400" />
+              <h1 className="flex flex-wrap items-center gap-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                <ShoppingBag className="h-7 w-7 shrink-0 text-cyan-300" />
                 Meus Pedidos
               </h1>
-              <p className="text-pink-200 mt-1">
+              <p className="mt-2 text-sm text-slate-400">
                 Acompanhe seus pedidos e histórico de compras
               </p>
             </div>
@@ -389,27 +389,27 @@ function OrdersPageContent() {
             <button
               onClick={() => router.push("/reports")}
               data-testid="go-to-reports-button"
-              className="relative bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white px-5 py-3 rounded-xl font-semibold shadow-lg flex items-center gap-2 transition"
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-cyan-400/35 bg-cyan-950/40 px-4 py-2.5 text-sm font-semibold text-cyan-100 transition hover:bg-cyan-900/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
             >
               <BarChart2 className="w-5 h-5" />
               Relatório de Vendas
-              <span className="badge-novo absolute -top-2 -right-2 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border-2 border-purple-900 leading-tight">
+              <span className="badge-novo sr-only">
                 Novo
               </span>
             </button>
           </div>
         </div>
 
-        <div className="mb-6 bg-slate-900/50 backdrop-blur-md rounded-2xl border border-white/10 p-5 shadow-xl">
-          <div className="flex flex-wrap items-end gap-4">
-            <div className="flex-1 min-w-[220px]">
-              <label className="block text-sm font-medium text-pink-200 mb-2">
+        <div className="mb-5 rounded-xl border border-slate-700/80 bg-slate-900/80 p-4 sm:p-5">
+          <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            <div className="min-w-0">
+              <label className="mb-1.5 block text-xs font-semibold text-slate-300">
                 Status
               </label>
               <select
                 value={status}
                 onChange={(event) => setStatus(event.target.value)}
-                className="w-full bg-slate-800/80 border border-purple-400/30 text-white rounded-xl px-4 py-3 outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-500/20"
+                className="min-h-11 w-full min-w-0 rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-2.5 text-sm text-white outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 [color-scheme:dark]"
               >
                 <option value="">Todos</option>
                 {Object.entries(STATUS_CONFIG).map(([statusKey, config]) => (
@@ -420,8 +420,8 @@ function OrdersPageContent() {
               </select>
             </div>
 
-            <div className="min-w-[200px]">
-              <label className="block text-sm font-medium text-pink-200 mb-2">
+            <div className="min-w-0">
+              <label className="mb-1.5 block text-xs font-semibold text-slate-300">
                 Data inicial
               </label>
               <input
@@ -432,12 +432,12 @@ function OrdersPageContent() {
                   setDataInicio(event.target.value);
                   setDateError("");
                 }}
-                className="w-full bg-slate-800/80 border border-purple-400/30 text-white rounded-xl px-4 py-3 outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-500/20"
+                className="min-h-11 w-full min-w-0 rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-2.5 text-sm text-white outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 [color-scheme:dark]"
               />
             </div>
 
-            <div className="min-w-[200px]">
-              <label className="block text-sm font-medium text-pink-200 mb-2">
+            <div className="min-w-0">
+              <label className="mb-1.5 block text-xs font-semibold text-slate-300">
                 Data final
               </label>
               <input
@@ -448,18 +448,18 @@ function OrdersPageContent() {
                   setDataFim(event.target.value);
                   setDateError("");
                 }}
-                className="w-full bg-slate-800/80 border border-purple-400/30 text-white rounded-xl px-4 py-3 outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-500/20"
+                className="min-h-11 w-full min-w-0 rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-2.5 text-sm text-white outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 [color-scheme:dark]"
               />
             </div>
 
-            <div className="min-w-[220px]">
-              <label className="block text-sm font-medium text-pink-200 mb-2">
+            <div className="min-w-0">
+              <label className="mb-1.5 block text-xs font-semibold text-slate-300">
                 Transportadora
               </label>
               <select
                 value={selectedShipper}
                 onChange={(e) => setSelectedShipper(e.target.value)}
-                className="w-full bg-slate-800/80 border border-purple-400/30 text-white rounded-xl px-4 py-3 outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-500/20"
+                className="min-h-11 w-full min-w-0 rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-2.5 text-sm text-white outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 [color-scheme:dark]"
                 data-testid="shipper-filter-select"
               >
                 <option value="">Todas</option>
@@ -471,41 +471,41 @@ function OrdersPageContent() {
               </select>
             </div>
 
-            <div className="min-w-[220px]">
-              <label className="block text-sm font-medium text-pink-200 mb-2">
+            <div className="min-w-0">
+              <label className="mb-1.5 block text-xs font-semibold text-slate-300">
                 Cliente
               </label>
               <input
                 value={customerFilter}
                 onChange={(e) => setCustomerFilter(e.target.value)}
                 placeholder="Nome ou email"
-                className="w-full bg-slate-800/80 border border-purple-400/30 text-white rounded-xl px-4 py-3 outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-500/20"
+                className="min-h-11 w-full min-w-0 rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-2.5 text-sm text-white outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 [color-scheme:dark]"
                 data-testid="customer-filter-input"
               />
             </div>
 
-            <div className="min-w-[160px]">
-              <label className="block text-sm font-medium text-pink-200 mb-2">
+            <div className="min-w-0">
+              <label className="mb-1.5 block text-xs font-semibold text-slate-300">
                 Valor min
               </label>
               <input
                 type="number"
                 value={minTotal}
                 onChange={(e) => setMinTotal(e.target.value)}
-                className="w-full bg-slate-800/80 border border-purple-400/30 text-white rounded-xl px-4 py-3 outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-500/20"
+                className="min-h-11 w-full min-w-0 rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-2.5 text-sm text-white outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 [color-scheme:dark]"
                 data-testid="min-total-input"
               />
             </div>
 
-            <div className="min-w-[160px]">
-              <label className="block text-sm font-medium text-pink-200 mb-2">
+            <div className="min-w-0">
+              <label className="mb-1.5 block text-xs font-semibold text-slate-300">
                 Valor max
               </label>
               <input
                 type="number"
                 value={maxTotal}
                 onChange={(e) => setMaxTotal(e.target.value)}
-                className="w-full bg-slate-800/80 border border-purple-400/30 text-white rounded-xl px-4 py-3 outline-none transition focus:border-pink-400 focus:ring-2 focus:ring-pink-500/20"
+                className="min-h-11 w-full min-w-0 rounded-lg border border-slate-700 bg-slate-950/70 px-3 py-2.5 text-sm text-white outline-none transition focus:border-cyan-400 focus:ring-2 focus:ring-cyan-400/30 [color-scheme:dark]"
                 data-testid="max-total-input"
               />
             </div>
@@ -524,7 +524,7 @@ function OrdersPageContent() {
                   max_total: maxTotal,
                 });
               }}
-              className="bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 hover:from-purple-700 hover:via-pink-700 hover:to-orange-600 text-white px-5 py-3 rounded-xl font-semibold shadow-lg transition"
+              className="min-h-11 rounded-lg bg-cyan-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
             >
               Aplicar filtros
             </button>
@@ -532,7 +532,7 @@ function OrdersPageContent() {
             <button data-testid="orders-clear-filters-btn"
               type="button"
               onClick={handleClearFilters}
-              className="bg-slate-800/90 hover:bg-slate-700 text-pink-100 border border-pink-300/15 px-5 py-3 rounded-xl font-semibold transition"
+              className="min-h-11 rounded-lg border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
             >
               Limpar filtros
             </button>
@@ -547,15 +547,15 @@ function OrdersPageContent() {
 
         {/* Loading */}
         {loading && (
-          <div className="text-center py-20">
-            <div className="inline-block w-10 h-10 border-4 border-pink-400 border-t-transparent rounded-full animate-spin" />
-            <p className="text-pink-200 mt-4">Carregando pedidos...</p>
+          <div className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-12 text-center">
+            <div className="inline-block h-9 w-9 animate-spin rounded-full border-4 border-cyan-400 border-t-transparent" />
+            <p className="mt-4 text-sm text-slate-400">Carregando pedidos...</p>
           </div>
         )}
 
         {!loading && (
           <div className="mb-4">
-            <p className="text-pink-100 font-medium">
+            <p className="text-sm font-medium text-slate-300">
               {pagination.total}{" "}
               {pagination.total === 1
                 ? "pedido encontrado"
@@ -566,7 +566,7 @@ function OrdersPageContent() {
 
         {/* Empty */}
         {!loading && orders.length === 0 && (
-          <div className="text-center py-20 bg-slate-800/60 rounded-2xl border border-slate-700">
+          <div className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-12 text-center">
             <ShoppingBag className="w-16 h-16 text-slate-500 mx-auto mb-4" />
             <p className="text-slate-300 text-xl font-semibold">
               Nenhum pedido encontrado
@@ -576,7 +576,7 @@ function OrdersPageContent() {
             </p>
             <button data-testid="orders-view-products-btn"
               onClick={() => router.push("/products")}
-              className="mt-6 bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-xl font-semibold transition"
+              className="mt-6 rounded-lg bg-cyan-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-cyan-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
             >
               Ver Produtos
             </button>
@@ -585,32 +585,32 @@ function OrdersPageContent() {
 
         {/* Lista de pedidos */}
         {!loading && orders.length > 0 && (
-          <div className="relative bg-slate-800/90 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-700 overflow-hidden">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left" data-testid="orders-list">
-                <thead className="bg-slate-700/50 border-b border-slate-600">
+          <div className="relative min-w-0 overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+            <div className="overflow-x-auto overscroll-x-contain">
+              <table className="w-full min-w-[820px] text-left" data-testid="orders-list">
+                <thead className="border-b border-slate-700 bg-slate-800">
                   <tr>
-                    <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                    <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                       Pedido
                     </th>
-                    <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                    <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                       Data
                     </th>
-                    <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                    <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                       Transportadora
                     </th>
                     {showCustomerColumn && (
-                      <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                      <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                         Cliente
                       </th>
                     )}
-                    <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                    <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                       Status
                     </th>
-                    <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                    <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                       Total
                     </th>
-                    <th className="px-4 py-3 text-slate-200 font-semibold text-sm text-center">
+                    <th className="whitespace-nowrap px-4 py-3 text-center text-xs font-semibold text-slate-300">
                       Ações
                     </th>
                   </tr>
@@ -624,7 +624,7 @@ function OrdersPageContent() {
                       <tr
                         key={order.id}
                         data-testid={`order-card-${order.id}`}
-                        className="border-b border-slate-700 hover:bg-slate-700/30 transition"
+                        className="border-b border-slate-800 transition-colors hover:bg-slate-800/60 last:border-b-0"
                       >
                         <td
                           className="px-4 py-3 text-white font-bold text-sm"
@@ -656,14 +656,14 @@ function OrdersPageContent() {
                             {sc.label}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-white font-semibold text-sm">
+                        <td className="whitespace-nowrap px-4 py-3 text-sm font-semibold tabular-nums text-white">
                           {formatCurrency(order.total_amount)}
                         </td>
                         <td className="px-4 py-3 text-center">
                           <button
                             onClick={() => router.push(`/orders/${order.id}`)}
                             data-testid={`order-detail-button-${order.id}`}
-                            className="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow"
+                            className="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-3 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                           >
                             <Eye className="w-4 h-4" />
                             Ver Detalhes
@@ -677,23 +677,23 @@ function OrdersPageContent() {
               </table>
             </div>
 
-            <div className="bg-slate-900/50 px-6 py-4 border-t border-slate-700 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 bg-slate-900 px-4 py-3">
               <p className="text-slate-400 text-sm">
                 Mostrando {(pagination.page - 1) * pagination.limit + 1}-
                 {Math.min(pagination.page * pagination.limit, pagination.total)}{" "}
                 de {pagination.total} pedidos
               </p>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <button
                   onClick={() => handlePageChange(pagination.page - 1)}
                   disabled={pagination.page === 1}
                   data-testid="prev-page-button"
-                  className="px-4 py-2 bg-slate-700 text-white rounded-lg disabled:opacity-50 hover:bg-slate-600 transition"
+                  className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                 >
                   Anterior
                 </button>
                 <span
-                  className="text-slate-300 font-medium"
+                  className="text-sm font-medium tabular-nums text-slate-300"
                   data-testid="current-page"
                 >
                   Página {pagination.page} de {pagination.totalPages || 1}
@@ -702,7 +702,7 @@ function OrdersPageContent() {
                   onClick={() => handlePageChange(pagination.page + 1)}
                   disabled={pagination.page >= (pagination.totalPages || 1)}
                   data-testid="next-page-button"
-                  className="px-4 py-2 bg-slate-700 text-white rounded-lg disabled:opacity-50 hover:bg-slate-600 transition"
+                  className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-2 text-sm text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
                 >
                   Próxima
                 </button>
@@ -717,11 +717,11 @@ function OrdersPageContent() {
 
 function OrdersPageFallback() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-pink-800 to-orange-700 px-4 py-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center py-20">
-          <div className="inline-block w-10 h-10 border-4 border-pink-400 border-t-transparent rounded-full animate-spin" />
-          <p className="text-pink-200 mt-4">Carregando pedidos...</p>
+    <div className="min-h-screen bg-[radial-gradient(ellipse_at_top_right,_#123344,_#0a1522_65%)] px-3 py-5 text-slate-100 sm:px-6 sm:py-8">
+      <div className="mx-auto w-full max-w-[1440px]">
+        <div className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-12 text-center">
+          <div className="inline-block h-9 w-9 animate-spin rounded-full border-4 border-cyan-400 border-t-transparent" />
+          <p className="mt-4 text-sm text-slate-400">Carregando pedidos...</p>
         </div>
       </div>
     </div>
