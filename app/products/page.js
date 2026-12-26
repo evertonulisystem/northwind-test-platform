@@ -301,40 +301,40 @@ export default function ProductsPage() {
 
   return (
     <>
-      <div className="min-h-screen bg-gradient-to-br from-purple-900 via-pink-800 to-orange-700 px-4 py-6">
-        <div className="max-w-7xl mx-auto">
+      <div className="min-h-screen bg-slate-950 px-3 py-4 text-slate-100 sm:px-6 sm:py-6">
+        <div className="mx-auto w-full max-w-[1440px]">
           {/* Header */}
-          <div className="mb-8 text-center grid grid-cols-1 xl:grid-cols-[1fr_auto_1fr] gap-4 items-start">
-            <div className="flex justify-end min-w-0 xl:col-start-3 xl:row-start-1" data-testid="authenticated-user">
-              <div className="flex items-center gap-3 max-w-full text-white text-left bg-white/10 rounded-xl p-3">
-                <div className="w-10 h-10 shrink-0 rounded-full bg-purple-500/60 flex items-center justify-center font-bold" aria-label={initials ? `Avatar de ${userName}` : "Usuário"}>
+          <div className="mb-5 flex flex-col-reverse items-stretch justify-between gap-4 border-b border-slate-800 pb-5 sm:flex-row-reverse sm:items-start">
+            <div className="flex min-w-0 sm:max-w-[48%] sm:justify-end" data-testid="authenticated-user">
+              <div className="flex w-full max-w-full items-center gap-3 rounded-xl border border-slate-700 bg-slate-900 p-3 text-left text-white sm:w-auto">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-500/20 font-bold text-indigo-300" aria-label={initials ? `Avatar de ${userName}` : "Usuário"}>
                   {initials || <User className="w-5 h-5" aria-hidden="true" />}
                 </div>
                 {authenticatedUser && (
                   <div className="min-w-0 text-sm">
                     {userName && <p className="font-semibold break-words">{userName}</p>}
-                    <p className="text-pink-100 break-all">{authenticatedUser.email}</p>
-                    <p className="text-pink-100">{userRole}</p>
+                    <p className="break-all text-slate-300">{authenticatedUser.email}</p>
+                    <p className="text-slate-400">{userRole}</p>
                   </div>
                 )}
                 {authenticatedUser && (
-                  <button onClick={logout} data-testid="logout-button" className="shrink-0 text-sm font-semibold px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+                  <button onClick={logout} data-testid="logout-button" className="shrink-0 rounded-lg border border-slate-600 px-3 py-2 text-sm font-semibold text-slate-200 transition-colors hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400">
                     Sair
                   </button>
                 )}
               </div>
             </div>
-            <div className="min-w-0 xl:col-start-2 xl:row-start-1">
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-white mb-3">
+            <div className="min-w-0 flex-1">
+            <h1 className="mb-1 text-2xl font-bold tracking-tight text-white sm:text-3xl">
               QA Automation Shop
             </h1>
-            <p className="text-xl text-pink-100 mb-4">
+            <p className="mb-3 text-sm font-medium text-slate-400">
               Lista de Produtos (Admin View)
             </p>
             <button
               onClick={() => setShowRules(true)}
               data-testid="show-rules-button"
-              className="bg-yellow-500 hover:bg-yellow-600 text-purple-900 font-bold px-6 py-3 rounded-xl shadow-lg flex items-center gap-2 mx-auto transition transform hover:scale-105"
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-amber-800/60 bg-amber-950/40 px-3.5 py-2 text-sm font-semibold text-amber-200 hover:bg-amber-900/40 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
             >
               <AlertTriangle className="w-6 h-6" />
               Regras do Playground
@@ -342,11 +342,11 @@ export default function ProductsPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap justify-start gap-3 mb-6">
+          <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-slate-800 bg-slate-900 p-3">
             <button disabled={!isAdmin} title={!isAdmin ? "Disponível apenas para administradores" : undefined}
               onClick={() => setShowAddModal(true)}
               data-testid="add-product-button"
-              className="bg-green-600 text-white px-4 py-2 rounded-xl hover:bg-green-700 transition font-semibold shadow-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Plus className="w-5 h-5" />
               Adicionar Produto
@@ -355,7 +355,7 @@ export default function ProductsPage() {
             <button disabled={!isAdmin}
               onClick={() => window.open("/suppliers", "_blank")}
               data-testid="new-supplier-button"
-              className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl transition font-semibold shadow-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-200 hover:border-slate-500 hover:bg-slate-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 disabled:opacity-50 disabled:cursor-not-allowed"
               title={!isAdmin ? "Disponível apenas para administradores" : undefined}
             >
               <Plus className="w-5 h-5" />
@@ -365,7 +365,7 @@ export default function ProductsPage() {
             <button disabled={!isAdmin}
               onClick={() => window.open("/categories", "_blank")}
               data-testid="new-category-button"
-              className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl transition font-semibold shadow-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-200 hover:border-slate-500 hover:bg-slate-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 disabled:opacity-50 disabled:cursor-not-allowed"
               title={!isAdmin ? "Disponível apenas para administradores" : undefined}
             >
               <Plus className="w-5 h-5" />
@@ -376,11 +376,11 @@ export default function ProductsPage() {
               onClick={() => router.push("/orders")}
               id="view-orders-button"
               data-testid="view-orders-button"
-              className="relative bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-4 py-2 rounded-xl transition font-semibold shadow-lg flex items-center gap-2"
+              className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-200 hover:border-slate-500 hover:bg-slate-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
             >
               <ClipboardList className="w-5 h-5" />
               Meus Pedidos
-              <span className="badge-novo absolute -top-2 -right-2 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border-2 border-purple-900 leading-tight">
+              <span className="badge-novo sr-only">
                 Novo
               </span>
             </button>
@@ -388,7 +388,7 @@ export default function ProductsPage() {
             <button
               onClick={() => router.push("/cart")}
               data-testid="view-cart-button"
-              className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl transition font-semibold shadow-lg flex items-center gap-2 border border-emerald-500/20"
+              className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-200 hover:border-slate-500 hover:bg-slate-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
             >
               <ShoppingBag className="w-5 h-5" />
               Ver Carrinho
@@ -398,11 +398,11 @@ export default function ProductsPage() {
               onClick={() => router.push("/reports")}
               id="view-reports-button"
               data-testid="view-reports-button"
-              className="relative bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-700 hover:to-purple-700 text-white px-4 py-2 rounded-xl transition font-semibold shadow-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-200 hover:border-slate-500 hover:bg-slate-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <BarChart2 className="w-5 h-5" />
               Relatório
-              <span className="badge-novo absolute -top-2 -right-2 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border-2 border-purple-900 leading-tight">
+              <span className="badge-novo sr-only">
                 Novo
               </span>
             </button>
@@ -411,43 +411,43 @@ export default function ProductsPage() {
               onClick={() => router.push("/reviews")}
               id="view-reviews-button"
               data-testid="view-reviews-button"
-              className="relative bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white px-4 py-2 rounded-xl transition font-semibold shadow-lg flex items-center gap-2"
+              className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-200 hover:border-slate-500 hover:bg-slate-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
             >
               <Star className="w-5 h-5" />
               Avaliações
               {/* Badge "Novo" com animação CSS badge-pulse */}
-              <span className="badge-novo absolute -top-2 -right-2 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full border-2 border-purple-900 leading-tight">
+              <span className="badge-novo sr-only">
                 Novo
               </span>
             </button>
           </div>
 
           {/* FILTRO EM CASCATA LINDO */}
-          <div className="bg-slate-800/90 backdrop-blur-md rounded-2xl p-6 mb-6 border border-slate-700 shadow-2xl">
-            <div className="flex flex-wrap gap-6 items-end">
+          <div className="mb-4 rounded-xl border border-slate-800 bg-slate-900 p-3 sm:p-4">
+            <div className="grid grid-cols-1 items-end gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
               {/* NOME */}
-              <div className="flex-1 min-w-[300px]">
+              <div className="min-w-0">
                 <div className="relative">
-                  <Search className="absolute left-3 top-3.5 w-5 h-5 text-slate-400" />
+                  <Search className="pointer-events-none absolute left-3 top-3 h-5 w-5 text-slate-400" />
                   <input
                     type="text"
                     value={searchName}
                     onChange={(e) => setSearchName(e.target.value)}
                     placeholder="Digite o nome do produto..."
                     data-testid="product-search-input"
-                    className="w-full pl-11 pr-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                    className="min-h-11 w-full rounded-lg border border-slate-700 bg-slate-950 py-2.5 pl-10 pr-3 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-400"
                   />
                 </div>
               </div>
 
               {/* CATEGORIA */}
               {categories.length > 0 && (
-                <div className="relative min-w-[240px]">
+                <div className="relative min-w-0">
                   <select
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value || "")}
                     data-testid="category-filter-select"
-                    className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-500 pr-10"
+                    className="min-h-11 w-full appearance-none rounded-lg border border-slate-700 bg-slate-950 py-2.5 pl-3 pr-10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-400 cursor-pointer"
                   >
                     <option value="">Todas as categorias</option>
                     {categories.map((cat) => (
@@ -456,18 +456,18 @@ export default function ProductsPage() {
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="absolute right-3 top-4 w-5 h-5 text-slate-400 pointer-events-none" />
+                  <ChevronDown className="pointer-events-none absolute right-3 top-3 h-5 w-5 text-slate-400" />
                 </div>
               )}
 
               {/* FORNECEDOR */}
               {suppliers.length > 0 && (
-                <div className="relative min-w-[240px]">
+                <div className="relative min-w-0">
                   <select
                     value={selectedSupplier}
                     onChange={(e) => setSelectedSupplier(e.target.value || "")}
                     data-testid="supplier-filter-select"
-                    className="w-full px-4 py-3 bg-slate-700 border border-slate-600 rounded-lg text-white appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-500 pr-10"
+                    className="min-h-11 w-full appearance-none rounded-lg border border-slate-700 bg-slate-950 py-2.5 pl-3 pr-10 text-sm text-white focus:outline-none focus:ring-2 focus:ring-indigo-400 cursor-pointer"
                   >
                     <option value="">Todos os fornecedores</option>
                     {suppliers.map((sup) => (
@@ -479,7 +479,7 @@ export default function ProductsPage() {
                       </option>
                     ))}
                   </select>
-                  <ChevronDown className="absolute right-3 top-4 w-5 h-5 text-slate-400 pointer-events-none" />
+                  <ChevronDown className="pointer-events-none absolute right-3 top-3 h-5 w-5 text-slate-400" />
                 </div>
               )}
 
@@ -488,7 +488,7 @@ export default function ProductsPage() {
                 <button
                   onClick={clearFilters}
                   data-testid="clear-filters-button"
-                  className="px-6 py-3 bg-red-600 hover:bg-red-700 text-white rounded-lg transition flex items-center gap-2"
+                  className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-200 hover:border-slate-500 hover:bg-slate-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 min-h-11"
                 >
                   <X className="w-5 h-5" />
                   Limpar filtros
@@ -498,32 +498,32 @@ export default function ProductsPage() {
           </div>
 
           {/* TABELA */}
-          <div className="relative bg-slate-800/90 backdrop-blur-md rounded-2xl shadow-2xl border border-slate-700 overflow-hidden">
+          <div className="relative min-w-0 overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
             {loading ? (
               <div
-                className="p-12 text-center text-slate-400"
+                className="px-4 py-12 text-center text-slate-400"
                 data-testid="loading-products"
               >
                 Carregando produtos...
               </div>
             ) : products.length === 0 ? (
               <div
-                className="p-12 text-center text-slate-400"
+                className="px-4 py-12 text-center text-slate-400"
                 data-testid="no-products-container"
               >
-                <p className="text-xl mb-6">Nenhum produto encontrado.</p>
+                <p className="mb-6 text-lg font-medium text-slate-200">Nenhum produto encontrado.</p>
                 <button
                   onClick={() => setShowAddModal(true)}
                   data-testid="add-first-product-button"
                   disabled={!isAdmin}
                   title={!isAdmin ? "Disponível apenas para administradores" : undefined}
-                  className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-8 py-4 rounded-xl font-semibold shadow-lg transition transform hover:scale-105 flex items-center gap-3 mx-auto disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 disabled:opacity-50 disabled:cursor-not-allowed mx-auto"
                 >
                   <Plus className="w-6 h-6" />
                   Adicionar Primeiro Produto
                 </button>
                 {(selectedCategory || selectedSupplier) && (
-                  <p className="text-sm text-slate-500 mt-4">
+                  <p className="mt-4 text-sm text-slate-400">
                     Dica: Limpe os filtros para ver todos os produtos ou
                     adicione um novo com os filtros atuais
                   </p>
@@ -531,29 +531,29 @@ export default function ProductsPage() {
               </div>
             ) : (
               <>
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto overscroll-x-contain">
                   <table
-                    className="w-full text-left"
+                    className="w-full min-w-[820px] text-left"
                     data-testid="products-table"
                   >
-                    <thead className="bg-slate-700/50 border-b border-slate-600">
+                    <thead className="border-b border-slate-700 bg-slate-800">
                       <tr>
-                        <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                        <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                           ID
                         </th>
-                        <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                        <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                           Nome
                         </th>
-                        <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                        <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                           Preço
                         </th>
-                        <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                        <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                           Categoria
                         </th>
-                        <th className="px-4 py-3 text-slate-200 font-semibold text-sm">
+                        <th className="whitespace-nowrap px-4 py-3 text-xs font-semibold text-slate-300">
                           Fornecedor
                         </th>
-                        <th className="px-4 py-3 text-slate-200 font-semibold text-sm text-center">
+                        <th className="whitespace-nowrap px-4 py-3 text-center text-xs font-semibold text-slate-300">
                           Ações
                         </th>
                       </tr>
@@ -563,40 +563,40 @@ export default function ProductsPage() {
                         <tr
                           key={p.id}
                           data-testid={`product-row-${p.id}`}
-                          className="border-b border-slate-700 hover:bg-slate-700/30 transition"
+                          className="border-b border-slate-800 transition-colors hover:bg-slate-800/60 last:border-b-0"
                         >
                           <td
-                            className="px-4 py-2 text-slate-300 font-mono text-sm"
+                            className="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-400"
                             data-testid={`product-id-${p.id}`}
                           >
                             {p.id}
                           </td>
                           <td
-                            className="px-4 py-2 text-white font-medium text-sm"
+                            className="px-4 py-3 text-sm font-medium text-white"
                             data-testid={`product-name-${p.id}`}
                           >
                             {p.name}
                           </td>
                           <td
-                            className="px-4 py-2 text-green-400 font-semibold text-sm"
+                            className="whitespace-nowrap px-4 py-3 text-sm font-semibold tabular-nums text-emerald-300"
                             data-testid={`product-price-${p.id}`}
                           >
                             R$ {parseFloat(p.price || 0).toFixed(2)}
                           </td>
                           <td
-                            className="px-4 py-2 text-slate-300 text-sm"
+                            className="px-4 py-3 text-sm text-slate-300"
                             data-testid={`product-category-${p.id}`}
                           >
                             {p.categories?.name || "-"}
                           </td>
                           <td
-                            className="px-4 py-2 text-slate-300 text-sm"
+                            className="px-4 py-3 text-sm text-slate-300"
                             data-testid={`product-supplier-${p.id}`}
                           >
                             {p.suppliers?.company_name || "-"}
                           </td>
-                          <td className="px-4 py-2 text-center">
-                            <div className="flex justify-center gap-2">
+                          <td className="px-4 py-3 text-center">
+                            <div className="flex items-center justify-center gap-1.5">
                               {isAdmin && <>
                               <button
                                 onClick={() => {
@@ -604,14 +604,14 @@ export default function ProductsPage() {
                                   setShowEditModal(true);
                                 }}
                                 data-testid={`edit-product-${p.id}`}
-                                className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded text-xs transition flex items-center gap-1"
+                                className="inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 border-slate-700 text-sky-300 hover:border-sky-700 hover:bg-sky-950/50"
                               >
                                 <Edit className="w-4 h-4" /> Edit
                               </button>
                               <button
                                 onClick={() => openConfirm(p.id)}
                                 data-testid={`delete-product-${p.id}`}
-                                className="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded text-xs transition flex items-center gap-1"
+                                className="inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 border-slate-700 text-rose-300 hover:border-rose-700 hover:bg-rose-950/50"
                               >
                                 <Trash2 className="w-4 h-4" /> Delete
                               </button>
@@ -622,7 +622,7 @@ export default function ProductsPage() {
                                   setShowDetails(true);
                                 }}
                                 data-testid={`view-details-product-${p.id}`}
-                                className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition flex items-center gap-1.5 shadow-md"
+                                className="inline-flex min-h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 border-indigo-600/60 bg-indigo-600/15 text-indigo-200 hover:bg-indigo-600/30"
                               >
                                 <Search className="w-4 h-4" /> Detalhes
                               </button>
@@ -634,7 +634,7 @@ export default function ProductsPage() {
                   </table>
                 </div>
 
-                <div className="bg-slate-900/50 px-6 py-4 border-t border-slate-700 flex flex-wrap items-center justify-between gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 bg-slate-900 px-4 py-3">
                   <p
                     className="text-slate-400 text-sm"
                     data-testid="products-count"
@@ -646,17 +646,17 @@ export default function ProductsPage() {
                     )}{" "}
                     de {pagination.total} produtos
                   </p>
-                  <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       onClick={() => handlePageChange(pagination.page - 1)}
                       disabled={pagination.page === 1}
                       data-testid="prev-page-button"
-                      className="px-4 py-2 bg-slate-700 text-white rounded-lg disabled:opacity-50 hover:bg-slate-600 transition"
+                      className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-200 hover:border-slate-500 hover:bg-slate-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       Anterior
                     </button>
                     <span
-                      className="text-slate-300 font-medium"
+                      className="text-sm font-medium tabular-nums text-slate-300"
                       data-testid="current-page"
                     >
                       Página {pagination.page} de {pagination.totalPages || 1}
@@ -665,7 +665,7 @@ export default function ProductsPage() {
                       onClick={() => handlePageChange(pagination.page + 1)}
                       disabled={pagination.page === pagination.totalPages}
                       data-testid="next-page-button"
-                      className="px-4 py-2 bg-slate-700 text-white rounded-lg disabled:opacity-50 hover:bg-slate-600 transition"
+                      className="inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-sm font-medium text-slate-200 hover:border-slate-500 hover:bg-slate-700 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       Próxima
                     </button>
