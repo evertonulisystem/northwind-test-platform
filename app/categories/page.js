@@ -280,22 +280,22 @@ export default function CategoriesPage() {
 
   return (
     <>
-      <div className="min-h-screen bg-gradient-to-br from-emerald-900 via-teal-800 to-green-900 px-4 py-6">
+      <div className="min-h-screen bg-[radial-gradient(ellipse_at_top_right,_#153d39,_#0b1620_65%)] px-4 py-8 text-slate-100 sm:px-6">
         <div className="max-w-7xl mx-auto">
           {/* Header */}
-          <div className="mb-8 text-center">
-            <h1 className="text-5xl font-extrabold text-white mb-3">
+          <div className="mb-6 grid grid-cols-1 items-center gap-x-5 gap-y-2 md:grid-cols-[minmax(0,1fr)_auto]">
+            <h1 className="text-3xl font-semibold tracking-tight text-white md:col-start-1 md:row-start-1 sm:text-4xl">
               Gestão de Categorias
             </h1>
-            <p className="text-xl text-emerald-200 mb-6">
+            <p className="text-sm text-slate-400 md:col-start-1 md:row-start-2">
               Cadastro e administração de categorias de produtos
             </p>
 
-            <div className="flex justify-center gap-4">
+            <div className="mt-3 flex flex-wrap items-center gap-3 md:col-start-2 md:row-start-1 md:row-span-2 md:mt-0">
               <button disabled={!isAdmin} title={!isAdmin ? "Disponível apenas para administradores" : undefined}
                 onClick={() => setShowAddModal(true)}
                 data-testid="add-category-btn"
-                className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-xl font-semibold shadow-lg transition transform hover:scale-105 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center justify-center gap-2 rounded-lg border border-emerald-400/40 bg-emerald-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
               >
                 <Plus className="w-5 h-5" />
                 Nova Categoria
@@ -303,7 +303,7 @@ export default function CategoriesPage() {
 
               <button data-testid="categories-back-to-products-btn"
                 onClick={() => window.open("/products", "_blank")}
-                className="bg-slate-700 hover:bg-slate-600 text-white px-8 py-3 rounded-xl font-semibold shadow-lg transition flex items-center gap-2"
+                className="flex items-center justify-center gap-2 rounded-lg border border-slate-600 px-4 py-3 text-sm text-slate-200 transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
               >
                 <Package className="w-5 h-5" />
                 Voltar para Produtos
@@ -312,10 +312,10 @@ export default function CategoriesPage() {
           </div>
 
           {/* Search */}
-          <div className="mb-6">
-            <div className="max-w-md mx-auto">
+          <div className="mb-4 rounded-xl border border-slate-700/80 bg-slate-900/65 p-4 sm:p-5">
+            <div className="w-full sm:max-w-md">
               <div className="relative">
-                <Search className="absolute left-3 top-3.5 w-5 h-5 text-slate-400" />
+                <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-slate-400" />
                 <input
                   type="text"
                   value={searchTerm}
@@ -324,7 +324,7 @@ export default function CategoriesPage() {
                     setCurrentPage(1);
                   }}
                   placeholder="Buscar categorias..."
-                  className="w-full pl-11 pr-4 py-3 bg-slate-800/50 backdrop-blur border border-slate-600 rounded-lg text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full rounded-lg border border-slate-600 bg-slate-950/50 py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-400"
                 />
               </div>
             </div>
@@ -332,14 +332,14 @@ export default function CategoriesPage() {
 
           {/* Categories Grid */}
           {loading ? (
-            <div className="text-center text-slate-400 py-12">
-              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-emerald-500 mx-auto mb-4"></div>
+            <div className="rounded-2xl border border-slate-700/80 bg-slate-900/65 px-4 py-12 text-center text-slate-400">
+              <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-b-2 border-emerald-400"></div>
               <p>Carregando categorias...</p>
             </div>
           ) : filteredCategories.length === 0 ? (
-            <div className="text-center text-slate-400 py-12">
-              <FolderOpen className="w-16 h-16 mx-auto mb-4 opacity-50" />
-              <p className="text-xl mb-4">
+            <div className="rounded-2xl border border-slate-700/80 bg-slate-900/65 px-4 py-12 text-center text-slate-400">
+              <FolderOpen className="mx-auto mb-4 h-12 w-12 opacity-50" />
+              <p className="mb-4 text-lg">
                 {searchTerm
                   ? "Nenhuma categoria encontrada"
                   : "Nenhuma categoria cadastrada"}
@@ -347,7 +347,7 @@ export default function CategoriesPage() {
               {!searchTerm && (
                 <button disabled={!isAdmin} title={!isAdmin ? "Disponível apenas para administradores" : undefined} data-testid="create-first-category-btn"
                   onClick={() => setShowAddModal(true)}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2 rounded-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="rounded-lg bg-emerald-700 px-6 py-2 text-white transition hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
                 >
                   Cadastrar primeira categoria
                 </button>
@@ -355,25 +355,25 @@ export default function CategoriesPage() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              <div className="divide-y divide-slate-700/70 overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900/65 shadow-xl">
                 {paginatedCategories.map((category) => (
                   <div
                     key={category.id}
-                    className="bg-slate-800/50 backdrop-blur rounded-xl border border-slate-700 p-6 hover:border-emerald-500 transition-all hover:shadow-xl hover:shadow-emerald-500/20 group flex flex-col h-full"
+                    className="group grid min-w-0 gap-4 p-4 transition hover:bg-emerald-950/20 sm:grid-cols-2 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_auto] lg:items-center"
                   >
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="flex items-center gap-3">
-                        <div className="bg-emerald-500/20 p-3 rounded-lg group-hover:bg-emerald-500/30 transition">
-                          <Tag className="w-6 h-6 text-emerald-400" />
+                    <div className="flex min-w-0 items-start">
+                      <div className="flex min-w-0 items-start gap-3">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-emerald-400/20 bg-emerald-500/10">
+                          <Tag className="h-5 w-5 text-emerald-300" />
                         </div>
-                        <div className="flex-1">
+                        <div className="min-w-0 flex-1">
                           <h3
-                            className="text-white font-semibold text-lg mb-1 line-clamp-1"
+                            className="break-words text-sm font-semibold text-white"
                             title={category.name}
                           >
                             {category.name}
                           </h3>
-                          <div className="flex items-center gap-2 text-emerald-400 text-xs">
+                          <div className="mt-2 flex items-center gap-1.5 text-xs text-emerald-300">
                             <Package className="w-3 h-3" />
                             <span>Produtos</span>
                           </div>
@@ -381,21 +381,21 @@ export default function CategoriesPage() {
                       </div>
                     </div>
 
-                    <div className="mb-4 flex-grow">
+                    <div className="min-w-0">
                       <p
-                        className="text-slate-300 text-sm leading-relaxed line-clamp-3"
+                        className="break-words text-sm leading-relaxed text-slate-300"
                         title={category.description}
                       >
                         {category.description}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-700 mt-auto">
+                    <div className="flex flex-wrap items-center gap-2 sm:col-span-2 lg:col-span-1 lg:justify-end">
                       <button data-testid={`category-view-products-${category.id}`}
                         onClick={() =>
                           router.push(`/categories/${category.id}/products`)
                         }
-                        className="flex-1 min-w-[100px] bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg transition flex items-center justify-center gap-1"
+                        className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 border-emerald-400/40 bg-emerald-500/10 text-emerald-200 hover:bg-emerald-500/20"
                       >
                         <Eye className="w-4 h-4" />
                         Ver Produtos
@@ -409,7 +409,7 @@ export default function CategoriesPage() {
                           });
                           setShowEditModal(true);
                         }}
-                        className="flex-1 min-w-[100px] bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-2 rounded-lg transition flex items-center justify-center gap-1"
+                        className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 border-slate-600 text-slate-200 hover:bg-slate-700"
                       >
                         <Edit className="w-4 h-4" />
                         Editar
@@ -419,7 +419,7 @@ export default function CategoriesPage() {
                           setDeleteId(category.id);
                           setShowConfirm(true);
                         }}
-                        className="flex-1 min-w-[100px] bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg transition flex items-center justify-center gap-1"
+                        className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 border-red-400/30 text-red-300 hover:bg-red-500/10"
                       >
                         <Trash2 className="w-4 h-4" />
                         Excluir
@@ -449,7 +449,7 @@ export default function CategoriesPage() {
           <div className="w-full max-w-md bg-slate-800 rounded-xl border border-slate-700 shadow-2xl">
             <div className="p-6 border-b border-slate-700">
               <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-                <Plus className="w-6 h-6 text-emerald-400" />
+                <Plus className="h-5 w-5 text-emerald-300" />
                 Nova Categoria
               </h2>
             </div>
@@ -545,7 +545,7 @@ export default function CategoriesPage() {
           <div className="w-full max-w-md bg-slate-800 rounded-xl border border-slate-700 shadow-2xl">
             <div className="p-6 border-b border-slate-700">
               <h2 className="text-2xl font-bold text-white flex items-center gap-2">
-                <Edit className="w-6 h-6 text-emerald-400" />
+                <Edit className="h-5 w-5 text-emerald-300" />
                 Editar Categoria
               </h2>
             </div>
